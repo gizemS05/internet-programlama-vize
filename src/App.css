@@ -1,0 +1,291 @@
+/* =========================================
+   1. SAYFA DÜZENİ
+   ========================================= */
+
+.uygulama {
+  max-width: 760px;   /* geniş ekranda içerik çok yayılmasın */
+  margin: 0 auto;     /* ortala */
+  padding: 32px 16px;
+}
+
+.ust-baslik {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.ust-baslik h1 {
+  font-size: 1.9rem;
+  color: #1e3a8a; /* koyu mavi */
+}
+
+.ust-baslik p {
+  margin: 6px 0 0;
+  color: #64748b;
+}
+
+/* İki paneli alt alta ve aralarında boşlukla diz */
+.icerik {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* =========================================
+   2. KART (PANEL) TASARIMI
+   ========================================= */
+
+.panel {
+  background-color: #ffffff;
+  border-radius: 14px;                          /* yuvarlak köşeler */
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08); /* hafif gölge */
+  padding: 24px;
+}
+
+.panel h2 {
+  font-size: 1.35rem;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+/* =========================================
+   3. FORM ALANLARI
+   ========================================= */
+
+.form {
+  display: flex;
+  flex-wrap: wrap; /* sığmazsa alt satıra geç */
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.form input[type='text'],
+.form input[type='number'] {
+  flex: 1;          /* kalan boşluğu doldur */
+  min-width: 0;     /* küçük ekranda taşmayı önler */
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #f8fafc;
+}
+
+.form input:focus {
+  outline: none;
+  border-color: #2563eb;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Hatalı girişte gösterilen kırmızı mesaj */
+.hata-mesaji {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   4. BUTONLAR
+   ========================================= */
+
+.btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.97); /* tıklayınca hafif küçülsün */
+}
+
+/* Mavi "Ekle" butonu */
+.btn-ekle {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn-ekle:hover {
+  background-color: #1d4ed8;
+}
+
+/* Kırmızı "Sil" butonu */
+.btn-sil {
+  padding: 6px 12px;
+  background-color: #fee2e2;
+  color: #b91c1c;
+  font-size: 0.875rem;
+}
+
+.btn-sil:hover {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+/* =========================================
+   5. İSTATİSTİK VE SAYAÇ KUTULARI
+   ========================================= */
+
+.istatistikler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.istatistik {
+  flex: 1;
+  min-width: 80px;
+  padding: 12px 8px;
+  border-radius: 10px;
+  background-color: #eff6ff;
+  text-align: center;
+}
+
+.istatistik span {
+  display: block;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.istatistik strong {
+  font-size: 1.4rem;
+  color: #1e3a8a;
+}
+
+/* =========================================
+   6. LİSTELER
+   ========================================= */
+
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.liste-ogesi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.liste-ogesi:last-child {
+  border-bottom: none;
+}
+
+.liste-ogesi:hover {
+  background-color: #f8fafc;
+}
+
+/* Öğrenci adı: kalan alanı kaplar, uzun kelimeler satır atlar */
+.ogrenci-ad {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+/* Not, yuvarlak bir rozet içinde gösterilir */
+.not-rozeti {
+  min-width: 48px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: #dbeafe;
+  color: #1e40af;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Liste boşken gösterilen mesaj */
+.bos-mesaj {
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* =========================================
+   7. GÖREVLER: CHECKBOX VE FİLTRELER
+   ========================================= */
+
+/* Checkbox ve görev metni bir <label> içinde */
+.gorev-etiket {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.gorev-etiket input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: #16a34a; /* işaretlenince yeşil */
+  cursor: pointer;
+}
+
+/* Tamamlanan görevin metni üzeri çizili ve soluk */
+.tamamlandi {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.filtreler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.btn-filtre {
+  padding: 6px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #475569;
+}
+
+.btn-filtre:hover {
+  background-color: #f1f5f9;
+}
+
+/* Seçili filtre mavi görünür */
+.btn-filtre.aktif {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+/* =========================================
+   8. MOBİL UYUM (600px ve daha dar ekranlar)
+   ========================================= */
+
+@media (max-width: 600px) {
+  .uygulama {
+    padding: 20px 12px;
+  }
+
+  .ust-baslik h1 {
+    font-size: 1.5rem;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  /* Form alanları ve buton alt alta, tam genişlikte */
+  .form {
+    flex-direction: column;
+  }
+
+  .btn-ekle {
+    width: 100%;
+  }
+}
